@@ -49,6 +49,8 @@ jobs:
           java -version
 
       - name: Build Linux runtime
+        env:
+          UPDATE_DEB_LOCK: "1"
         run: |
           bash runtime/build-runtime.sh ${{ inputs.abi }}
           ls -lh runtime/out/*/assets/runtime/ | head
