@@ -51,6 +51,11 @@ jobs:
       - name: Build Linux runtime
         env:
           UPDATE_DEB_LOCK: "1"
+          UBUNTU_MIRROR: https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release
+          NODE_MIRROR: https://nodejs.org/dist
+          NPM_REGISTRY: https://registry.npmjs.org
+          UBUNTU_ARCHIVE_AMD64: http://archive.ubuntu.com/ubuntu
+          UBUNTU_ARCHIVE_ARM64: http://ports.ubuntu.com/ubuntu-ports
         run: |
           bash runtime/build-runtime.sh ${{ inputs.abi }}
           ls -lh runtime/out/*/assets/runtime/ | head
