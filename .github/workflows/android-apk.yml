@@ -23,7 +23,7 @@ jobs:
     steps:
       - name: Free disk space
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL || true
           df -h /
 
       - uses: actions/checkout@v4
@@ -45,6 +45,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends xz-utils zstd file python3 gpgv
+          # tawcroot pins NDK 28.2.13676358; the image's default NDK is a different one.
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "ndk;28.2.13676358"
           flutter --version
           java -version
 
@@ -65,6 +68,7 @@ jobs:
         env:
           DSH_BETA_TOKEN_FILE: ""
         run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
           bash tooling/build-apk.sh -f arm64 --no-companion --no-star
           ls -lh app/build/app/outputs/flutter-apk/
 
