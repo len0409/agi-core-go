@@ -56,6 +56,7 @@ jobs:
           NPM_REGISTRY: https://registry.npmjs.org
           UBUNTU_ARCHIVE_AMD64: http://archive.ubuntu.com/ubuntu
           UBUNTU_ARCHIVE_ARM64: http://ports.ubuntu.com/ubuntu-ports
+          PROOT_VERSION: 5.1.107.104
         run: |
           bash runtime/build-runtime.sh ${{ inputs.abi }}
           ls -lh runtime/out/*/assets/runtime/ | head
